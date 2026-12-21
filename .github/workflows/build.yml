@@ -1,4 +1,4 @@
-name: Build Precision Blade
+name: Build Binder Probe
 on: [push]
 jobs:
   build:
@@ -8,9 +8,9 @@ jobs:
       - name: Install Toolchain
         run: sudo apt-get update && sudo apt-get install -y gcc-aarch64-linux-gnu
       - name: Compile
-        run: aarch64-linux-gnu-gcc -static -O2 kgsl_precision.c -o kgsl_precision -lpthread
+        run: aarch64-linux-gnu-gcc -static -O2 binder_probe.c -o binder_probe
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: precision-binary
-          path: kgsl_precision
+          name: probe-binary
+          path: binder_probe
