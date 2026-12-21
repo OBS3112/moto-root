@@ -1,4 +1,4 @@
-name: Build Smasher v3
+name: Build Smasher v4
 on: [push]
 jobs:
   build:
@@ -8,9 +8,9 @@ jobs:
       - name: Install Toolchain
         run: sudo apt-get update && sudo apt-get install -y gcc-aarch64-linux-gnu
       - name: Compile
-        run: aarch64-linux-gnu-gcc -static -O2 kgsl_smasher_v3.c -o kgsl_smasher_v3 -lpthread
+        run: aarch64-linux-gnu-gcc -static -O2 kgsl_smasher_v4.c -o kgsl_smasher_v4 -lpthread
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: smasher-v3-binary
-          path: kgsl_smasher_v3
+          name: smasher-v4-binary
+          path: kgsl_smasher_v4
