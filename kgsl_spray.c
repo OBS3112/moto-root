@@ -5,6 +5,7 @@
 #include <unistd.h>
 #include <fcntl.h>
 #include <sys/ioctl.h>
+#include <stdint.h>
 #include <linux/types.h>
 
 /* KGSL IOCTLs - Simplified for Spraying */
