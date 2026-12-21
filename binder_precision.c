@@ -9,13 +9,14 @@
 #include <errno.h>
 
 struct binder_write_read {
-    uint32_t out_buf_size;
-    uint32_t in_buf_size;
     uint32_t write_size;
+    uint32_t write_consumed;
+    uint64_t write_buffer;
     uint32_t read_size;
+    uint32_t read_consumed;
+    uint64_t read_buffer;
 };
 
-/* Use the actual numeric value for BINDER_WRITE_READ to avoid macro expansion issues in some toolchains */
 #define BINDER_WRITE_READ 0x40046200
 
 int main() {
@@ -25,14 +26,10 @@ int main() {
         return 1;
     }
 
-    printf("[+] Successfully opened /dev/binder. Testing with correct struct...\n");
+    printf("[+] Successfully opened /dev/binder. Testing with official struct...\n");
 
-    struct binder_write_// Corrected struct definition
-    struct binder_write_read brw = {0};
-    brw.out_buf_size = 1024;
-    brw.in_buf_size = 1024;
-    brw.write_size = 0;
-    brw.read_size = 0;
+    struct binder_write_read brw;
+    memset(&brw, 0, sizeof(brw));
 
     if (ioctl(fd, BINDER_WRITE_READ, &brw) < 0) {
         printf("[-] BINDER_WRITE_READ failed: %s (errno: %d)\n", strerror(errno), errno);
