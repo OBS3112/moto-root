@@ -15,7 +15,8 @@ struct binder_write_read {
     uint32_t read_size;
 };
 
-#define BINDER_WRITE_READ _IOWR(\'B\', 1, struct binder_write_read)
+/* Use the actual numeric value for BINDER_WRITE_READ to avoid macro expansion issues in some toolchains */
+#define BINDER_WRITE_READ 0x40046200
 
 int main() {
     int fd = open("/dev/binder", O_RDWR);
@@ -26,6 +27,7 @@ int main() {
 
     printf("[+] Successfully opened /dev/binder. Testing with correct struct...\n");
 
+    struct binder_write_// Corrected struct definition
     struct binder_write_read brw = {0};
     brw.out_buf_size = 1024;
     brw.in_buf_size = 1024;
